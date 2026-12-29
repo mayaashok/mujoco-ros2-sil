@@ -1,0 +1,114 @@
+<mujoco model="ackermann_car">
+  <compiler angle="radian" inertiafromgeom="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4"/>
+
+  <default>
+    <joint damping="0.1" armature="0.01"/>
+    <geom contype="1" conaffinity="1" friction="1.0 0.005 0.0001"/>
+    <default class="wheel">
+      <geom type="cylinder" size="0.15 0.05" zaxis="0 1 0" rgba="0.15 0.15 0.15 1" friction="1.1 0.005 0.0001"/>
+    </default>
+    <default class="steer_joint">
+      <joint type="hinge" axis="0 0 1" range="-0.55 0.55" damping="1.0"/>
+    </default>
+     <default class="wheel_joint">
+      <joint type="hinge" axis="0 1 0" damping="0.05"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.2 0.25 0.3" rgb2="0.85 0.85 0.85"/>
+    <material name="grid_mat" texture="grid" texrepeat="40 40" reflectance="0.1"/>
+  </asset>
+
+  <visual>
+    <global azimuth="90" elevation="-45"/>
+  </visual>
+
+  <worldbody>
+    <light pos="0 0 15" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="100 100 .1" material="grid_mat"/>
+    <!-- static obstacle 10m ahead x-axis -->
+    <body name="obstacle" pos="10.0 0.0 .4">
+      <geom name="obstacle_body" type="box" size="0.4 0.8 0.4" rgba="0.9 0.2 0.2 1"/>
+    </body>
+    <!-- ego vehicle (wheelbase L = 1.2m, track width W = 0.8m) -->
+    <body name="chassis" pos="0 0 .25">
+      <freejoint name="root"/>
+      <geom name="chassis_body" type="box" size="0.8 0.35 0.1" mass="40.0" rgba="0.1 0.4 0.8 1"/>
+      <!-- sensor mount -->
+      <site name="imu_site" pos="0 0 0" size="0.02"/>
+      <camera name="front_camera" pos="0.8 0 0.18" xyaxes="0 -1 0 0.2 0 1" fovy="60"/>
+      <!-- forward fan lidar sites -->
+      <site name="lidar_left2"  pos="0.82 0 0.12" xyaxes="-0.342 0.940 0 0 0 1"/>
+      <site name="lidar_left1"  pos="0.82 0 0.12" xyaxes="-0.174 0.985 0 0 0 1"/>
+      <site name="lidar_center" pos="0.82 0 0.12" xyaxes="0 1 0 0 0 1"/>
+      <site name="lidar_right1" pos="0.82 0 0.12" xyaxes="0.174 0.985 0 0 0 1"/>
+      <site name="lidar_right2" pos="0.82 0 0.12" xyaxes="0.342 0.940 0 0 0 1"/>
+      <!-- front left steering + wheel -->
+      <body name="fl_knuckle" pos="0.6 0.4 -0.1">
+        <joint name="fl_steer" class="steer_joint"/>
+        <geom type="sphere" size="0.03" mass="0.5" contype="0" conaffinity="0"/>
+        <body name="fl_wheel" pos="0 0 0">
+          <joint name="fl_roll" class="wheel_joint"/>
+          <geom class="wheel" mass="2.0"/>
+        </body>
+      </body>
+      <!-- front right steering + wheel -->
+      <body name="fr_knuckle" pos="0.6 -0.4 -0.1">
+        <joint name="fr_steer" class="steer_joint"/>
+        <geom type="sphere" size="0.03" mass="0.5" contype="0" conaffinity="0"/>
+        <body name="fr_wheel" pos="0 0 0">
+          <joint name="fr_roll" class="wheel_joint"/>
+          <geom class="wheel" mass="2.0"/>
+        </body>
+      </body>
+      <!-- rear left wheel -->
+      <body name="rl_wheel" pos="-0.6 0.4 -0.1">
+        <joint name="rl_roll" class="wheel_joint"/>
+        <geom class="wheel" mass="2.5"/>
+      </body>
+      <!-- rear right wheel -->
+      <body name="rr_wheel" pos="-0.6 -0.4 -0.1">
+        <joint name="rr_roll" class="wheel_joint"/>
+        <geom class="wheel" mass="2.5"/>
+      </body>
+    </body>
+  </worldbody>
+  <!-- prevents collision between chassis & front wheels -->
+  <contact>
+    <exclude body1="chassis" body2="fl_wheel"/>
+    <exclude body1="chassis" body2="fr_wheel"/>
+  </contact>
+
+  <actuator>
+    <!-- steering position actuators -->
+    <position name="act_fl_steer" joint="fl_steer" kp="80" ctrlrange="-0.55 0.55"/>
+    <position name="act_fr_steer" joint="fr_steer" kp="80" ctrlrange="-0.55 0.55"/>
+    <!-- 4-wheel torque-limited velocity actuators -->
+    <velocity name="act_fl_drive" joint="fl_roll" kv="15" ctrlrange="-60 60" forcerange="-35 35"/>
+    <velocity name="act_fr_drive" joint="fr_roll" kv="15" ctrlrange="-60 60" forcerange="-35 35"/>
+    <velocity name="act_rl_drive" joint="rl_roll" kv="15" ctrlrange="-60 60" forcerange="-35 35"/>
+    <velocity name="act_rr_drive" joint="rr_roll" kv="15" ctrlrange="-60 60" forcerange="-35 35"/>
+  </actuator>
+
+  <sensor>
+    <!-- lidar rangefinders -->
+    <rangefinder name="rf_left2"  site="lidar_left2"/>
+    <rangefinder name="rf_left1"  site="lidar_left1"/>
+    <rangefinder name="rf_center" site="lidar_center"/>
+    <rangefinder name="rf_right1" site="lidar_right1"/>
+    <rangefinder name="rf_right2" site="lidar_right2"/>
+    <!-- IMU -->
+    <accelerometer name="imu_accel" site="imu_site"/>
+    <gyro name="imu_gyro" site="imu_site"/>
+    <velocimeter name="imu_vel" site="imu_site"/>
+    <!-- 4-wheel encoders -->
+    <jointpos name="enc_rl_pos" joint="rl_roll"/>
+    <jointpos name="enc_rr_pos" joint="rr_roll"/>
+    <jointvel name="enc_fl_vel" joint="fl_roll"/>
+    <jointvel name="enc_fr_vel" joint="fr_roll"/>
+    <jointvel name="enc_rl_vel" joint="rl_roll"/>
+    <jointvel name="enc_rr_vel" joint="rr_roll"/>
+  </sensor>
+</mujoco>
