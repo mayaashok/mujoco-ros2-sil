@@ -6,8 +6,10 @@ platforms = ['osx-arm64']
 version = "0.1.0"
 
 [tasks]
-sim = "mjpython scripts/aeb.py"
-plot = "python scripts/plot.py"
+sim = "mjpython scripts/aeb/sim.py"
+plot = "python scripts/aeb/plot.py"
+node = "python scripts/aeb/node.py"
+bridge = "ros2 launch foxglove_bridge foxglove_bridge_launch.xml use_sim_time:=true address:=127.0.0.1"
 
 [dependencies]
 ros-jazzy-desktop = ">=0.11.0,<0.12"
@@ -21,6 +23,7 @@ mujoco = ">=3.17.0,<4"
 pytest = ">=9.2.0,<10"
 numpy = ">=2.5.5,<3"
 matplotlib = ">=3.11.2,<4"
+ros-jazzy-foxglove-bridge = ">=3.4.3,<4"
 
 [activation.env]
 ROS_AUTOMATIC_DISCOVERY_RANGE = "LOCALHOST"

@@ -2,8 +2,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pathlib import Path
 
-script_dir = Path(__file__).resolve().parent
-data = np.load(script_dir / "../logs/aeb_data.npz")
+aeb_dir = Path(__file__).resolve().parent
+data = np.load(aeb_dir / "../../logs/aeb_data.npz")
 fig, (ax1, ax2, ax3) = plt.subplots(3, 1, sharex=True, figsize=(10, 7))
 
 # plot vel vs time

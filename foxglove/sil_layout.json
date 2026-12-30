@@ -1,0 +1,335 @@
+{
+  "configById": {
+    "3D!2vrevct": {
+      "cameraState": {
+        "perspective": true,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "followTf": "odom",
+      "scene": {
+        "transforms": {
+          "visible": true
+        }
+      },
+      "transforms": {},
+      "topics": {
+        "/markers": {
+          "visible": true
+        },
+        "/scan": {
+          "visible": true,
+          "colorField": "intensity",
+          "colorMode": "colormap",
+          "colorMap": "turbo",
+          "pointSize": 3
+        },
+        "/scan_rays": {
+          "visible": true,
+          "showOutlines": true,
+          "ns:scan_rays": {
+            "visible": true
+          },
+          "namespaces": {
+            "scan_rays": {
+              "visible": true
+            }
+          }
+        },
+        "/front_camera/camera_info": {
+          "visible": true,
+          "color": "#6bd7ffff"
+        },
+        "/front_camera/rgb": {
+          "visible": false,
+          "frameLocked": true,
+          "cameraInfoTopic": "/front_camera/camera_info",
+          "distance": 1,
+          "planarProjectionFactor": 0,
+          "renderMode": "default",
+          "projectionFrameId": "base_link",
+          "color": "#ffffff",
+          "rectifyImage": true,
+          "pointSize": 1.5,
+          "syncModeEnabled": false
+        },
+        "/front_camera/depth": {
+          "visible": false,
+          "frameLocked": true,
+          "cameraInfoTopic": "/front_camera/camera_info",
+          "distance": 1,
+          "planarProjectionFactor": 0,
+          "renderMode": "pointCloud",
+          "projectionFrameId": "base_link",
+          "color": "#ffffff",
+          "rectifyImage": true,
+          "pointSize": 1.5,
+          "syncModeEnabled": false
+        },
+        "/front_camera/seg": {
+          "visible": false,
+          "frameLocked": true,
+          "cameraInfoTopic": "/front_camera/camera_info",
+          "distance": 1,
+          "planarProjectionFactor": 0,
+          "renderMode": "default",
+          "projectionFrameId": "base_link",
+          "color": "#ffffff",
+          "rectifyImage": true,
+          "pointSize": 1.5,
+          "syncModeEnabled": false
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": true,
+          "drawBehind": false,
+          "instanceId": "c8f27dea-7dc0-4f4a-aa01-26fee5954fef",
+          "layerId": "foxglove.Grid",
+          "lineWidth": 1,
+          "color": "#6424ffff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "size": 25,
+          "divisions": 25
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {}
+    },
+    "Image!2dezagc": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 60,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {
+        "imageTopic": "/front_camera/depth",
+        "calibrationTopic": "/front_camera/camera_info",
+        "minValue": 0.2,
+        "maxValue": 10,
+        "colorMode": "colormap"
+      }
+    },
+    "Image!1ikm640": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 60,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {
+        "imageTopic": "/front_camera/seg"
+      }
+    },
+    "Plot!1eh9ztp": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/tf.transforms[:]{child_frame_id==\"base_link\"}.transform.translation.x.derivative()",
+          "enabled": true,
+          "color": "#006bff",
+          "id": "86eb02d2-e23f-447d-9455-36e7dcaef01f",
+          "dynamicColorMode": "cubehelix-warm",
+          "label": "velocity (m/s)"
+        }
+      ],
+      "foxglovePanelTitle": "vehicle speed",
+      "xAxisLabel": "time(s)",
+      "yAxisLabel": "speed (m/s)"
+    },
+    "Image!jpf7tl": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 60,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {
+        "imageTopic": "/front_camera/rgb",
+        "colorMode": "colormap",
+        "colorMap": "turbo",
+        "minValue": 0.2,
+        "maxValue": 10,
+        "calibrationTopic": "/front_camera/camera_info"
+      }
+    },
+    "Plot!cezfr": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/scan.ranges[2]",
+          "enabled": true,
+          "color": "#940202",
+          "id": "93b49876-7465-43ad-bf19-93fd64c33d64",
+          "label": "distance(m)"
+        }
+      ],
+      "xAxisLabel": "time (s)",
+      "foxglovePanelTitle": "lidar gap to obstacle ",
+      "yAxisLabel": "distance (m)"
+    }
+  },
+  "layout": {
+    "first": {
+      "first": "3D!2vrevct",
+      "second": {
+        "first": "Image!2dezagc",
+        "second": "Image!1ikm640",
+        "direction": "row"
+      },
+      "direction": "column",
+      "splitPercentage": 58.08383233532935
+    },
+    "second": {
+      "first": {
+        "first": "Plot!cezfr",
+        "second": "Plot!1eh9ztp",
+        "direction": "column"
+      },
+      "second": "Image!jpf7tl",
+      "direction": "column",
+      "splitPercentage": 58.08383233532935
+    },
+    "direction": "row",
+    "splitPercentage": 60.37735849056604
+  },
+  "globalVariables": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "userNodes": {}
+}

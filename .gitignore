@@ -3,3 +3,6 @@
 !.pixi/config.toml
 
 logs/
+recordings/
+__pycache__/
+MUJOCO_LOG.TXT

@@ -18,6 +18,7 @@
 
   <asset>
     <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.2 0.25 0.3" rgb2="0.85 0.85 0.85"/>
+    <texture type="skybox" builtin="gradient" rgb1="0.4 0.6 0.8" rgb2="0.05 0.05 0.1" width="512" height="512"/>
     <material name="grid_mat" texture="grid" texrepeat="40 40" reflectance="0.1"/>
   </asset>
 
@@ -29,8 +30,8 @@
     <light pos="0 0 15" dir="0 0 -1" directional="true"/>
     <geom name="floor" type="plane" size="100 100 .1" material="grid_mat"/>
     <!-- static obstacle 10m ahead x-axis -->
-    <body name="obstacle" pos="10.0 0.0 .4">
-      <geom name="obstacle_body" type="box" size="0.4 0.8 0.4" rgba="0.9 0.2 0.2 1"/>
+    <body name="obstacle" pos="10.0 0.0 0.25">
+      <geom name="obstacle_body" type="box" size="0.25 0.25 0.25" rgba="0.9 0.2 0.2 1"/>
     </body>
     <!-- ego vehicle (wheelbase L = 1.2m, track width W = 0.8m) -->
     <body name="chassis" pos="0 0 .25">
@@ -38,7 +39,7 @@
       <geom name="chassis_body" type="box" size="0.8 0.35 0.1" mass="40.0" rgba="0.1 0.4 0.8 1"/>
       <!-- sensor mount -->
       <site name="imu_site" pos="0 0 0" size="0.02"/>
-      <camera name="front_camera" pos="0.8 0 0.18" xyaxes="0 -1 0 0.2 0 1" fovy="60"/>
+      <camera name="front_camera" pos="0.0 0 0.5" xyaxes="0 -1 0 0.259 0 0.966" fovy="70"/>
       <!-- forward fan lidar sites -->
       <site name="lidar_left2"  pos="0.82 0 0.12" xyaxes="-0.342 0.940 0 0 0 1"/>
       <site name="lidar_left1"  pos="0.82 0 0.12" xyaxes="-0.174 0.985 0 0 0 1"/>
