@@ -22,3 +22,4 @@ T1 $ pixi run node
 T2 $ pixi run bridge
 ```
 ## Demo
+![aeb rosbag in foxglove](foxglove/demo.gif)
