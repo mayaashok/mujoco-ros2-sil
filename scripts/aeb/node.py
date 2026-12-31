@@ -6,13 +6,13 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, DurabilityPolicy
 
-from std_msgs.msg import String, ColorRGBA
+from std_msgs.msg import String, ColorRGBA, Header
 from rosgraph_msgs.msg import Clock
 from builtin_interfaces.msg import Time
 from geometry_msgs.msg import TransformStamped, Point
 from visualization_msgs.msg import Marker, MarkerArray
-from sensor_msgs.msg import LaserScan, Image, CameraInfo
-
+from sensor_msgs.msg import LaserScan, Image, CameraInfo, PointCloud2
+from sensor_msgs_py import point_cloud2
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
 
 
@@ -79,7 +79,11 @@ class MujocoSim(Node):
         self.cam_info.p = [fx,0,cx,0,0,fy,cy,0,0,0,1,0]
         self.cam_info.header.frame_id = "front_camera_optical_frame"
         self.cam_info_pub = self.create_publisher(CameraInfo, "/front_camera/camera_info", 10)
-        
+        # point cloud
+        u, v = np.meshgrid(np.arange(self.cam_info.width), np.arange(self.cam_info.height), indexing='xy')
+        self.x_factor = (u - cx) / fx
+        self.y_factor = (v - cy) / fy
+        self.point_pub = self.create_publisher(PointCloud2, "/front_camera/points", 10)        
 
     def sim_time_msg(self):
         time_ns = round(self.plant.d.time * 1_000_000_000)
@@ -284,6 +288,20 @@ class MujocoSim(Node):
         depth_msg.step = depth_msg.width * 4
         depth_msg.data = depth.tobytes()
         self.depth_pub.publish(depth_msg)
+        # point cloud
+        d_sub = depth[::2, ::2]
+        fx_sub = self.x_factor[::2, ::2]
+        fy_sub = self.y_factor[::2, ::2]
+        valid = np.isfinite(d_sub)
+        z = d_sub[valid]
+        x = fx_sub[valid] * z
+        y = fy_sub[valid] * z
+        points = np.column_stack((x, y, z)).astype(np.float32)
+        header = Header()
+        header.stamp = stamp
+        header.frame_id = "front_camera_optical_frame"
+        cloud_msg = point_cloud2.create_cloud_xyz32(header, points)
+        self.point_pub.publish(cloud_msg)
         # semantic segmentation camera
         self.renderer.enable_segmentation_rendering()
         seg = self.renderer.render()
